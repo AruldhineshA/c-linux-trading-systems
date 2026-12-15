@@ -1,28 +1,26 @@
-# =====================================================================
-# .gitignore - files git must NOT track (like node_modules/dist in MERN)
+# Files git must NOT track (like node_modules/dist in MERN)
 # Rule: if a file can be regenerated from source, don't commit it.
-# =====================================================================
+# ORDER MATTERS: when two rules match, the LAST one wins.
 
-# ---- Compiler output ----
-*.o
-*.i
-*.out
-*.so
-*.a
-a.out
-build/
-bin/
-
-# ---- Linux executables have NO extension (hello, memmap, ...) ----
-# Ignore everything, then allow back what we want:
+# ---- Linux programs have NO extension (hello, memory, ...) ----
+# Ignore everything, then allow back files with an extension and folders
 *
 !*.*
 !*/
 !Makefile
 !LICENSE
 
+# ---- Compiler output ----
+*.o
+*.i
+*.s
+*.out
+*.so
+*.a
+build/
+bin/
+
 # ---- Debug / tool output ----
-core
 core.*
 vgcore.*
 trace.txt
